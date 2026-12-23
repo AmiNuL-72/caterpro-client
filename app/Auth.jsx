@@ -15,7 +15,7 @@ export default function Auth({ signup }) {
           api(
             "/auth/" + (signup ? "sign-up" : "sign-in") + "/email",
             "POST",
-            data,
+            signup && !data.image ? { ...data, image: undefined } : data,
           )
         }
         done={() => location.assign(target)}
