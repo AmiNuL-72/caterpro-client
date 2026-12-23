@@ -2,7 +2,7 @@
 
 Next.js storefront and role dashboards for event catering in Bangladesh. Browse menus, filter packages, track events, manage a business and review payments.
 
-Local URL [CaterPro](http://localhost:3000). Live URL pending deployment.
+Local URL [CaterPro](http://localhost:3000). [Live CaterPro website](https://caterpro-client-teal.vercel.app) · [Server repository](https://github.com/AmiNuL-72/caterpro-server)
 
 Use Node 24. Run `npm ci` then `npm run dev` with the Express API running. Production uses `npm run build` followed by `npm start`. Set API_URL to the Express origin without a trailing slash before building on a Next.js host. The default is http://127.0.0.1:4000. The /api rewrite keeps sessions on the site domain.
 
