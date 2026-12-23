@@ -5,6 +5,9 @@ import { Card } from "./Cards";
 export default function Catalog({ manage, render }) {
   const categories = useData("/categories");
   const [q, set] = useState({
+    manager: manage
+      ? new URLSearchParams(location.search).get("manager") || ""
+      : "",
     category: new URLSearchParams(location.search).get("category") || "",
   });
   const page = q.page || 1;
