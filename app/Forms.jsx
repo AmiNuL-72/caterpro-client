@@ -4,7 +4,7 @@ export function Form({ children, label, submit, done }) {
   const [busy, set] = useState(false);
   return (
     <form
-      className="stack"
+      className="cp-stack"
       onSubmit={async (e) => {
         e.preventDefault();
         const data = Object.fromEntries(new FormData(e.currentTarget));

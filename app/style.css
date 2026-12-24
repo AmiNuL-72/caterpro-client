@@ -210,14 +210,14 @@ h3 {
 .cover {
   border-radius: 18px;
 }
-.card > .stack {
+.card > .cp-stack {
   padding: 22px;
 }
 .card span {
   font-size: 14px;
   color: #56655d;
 }
-.stack {
+.cp-stack {
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -445,6 +445,35 @@ select {
     padding: 10px;
   }
   .dashboard aside {
+    padding: 14px;
+  }
+}
+.chatBox > .panel {
+  height: min(480px, 65dvh);
+  grid-template-columns: minmax(0, 1fr);
+}
+.chatBox .overflow-auto {
+  max-height: none;
+  padding-right: 4px;
+}
+.dashboard aside a {
+  flex-shrink: 0;
+}
+.dashboard .cp-stack > * {
+  min-width: 0;
+}
+.dashboard .panel .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 680px) {
+  .dashboard .split,
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard .panel {
+    padding: 16px;
+  }
+  .dashboard .card .cp-stack {
     padding: 14px;
   }
 }

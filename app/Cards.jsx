@@ -4,7 +4,7 @@ export function Card({ p, categories = [], children }) {
   return (
     <article className="card">
       <img src={p.image} alt={p.name} />
-      <div className="stack grow">
+      <div className="cp-stack grow">
         <small>
           {categories.find((c) => c._id === p.category)?.name}{" "}
           {p.visible ? "" : " · Hidden"}
@@ -29,7 +29,7 @@ export function Card({ p, categories = [], children }) {
 }
 export function MenuList({ p }) {
   return (
-    <div className="stack">
+    <div className="cp-stack">
       <h3>Included menu</h3>
       {p.menu.map((m, i) => (
         <div key={i}>

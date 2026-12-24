@@ -31,7 +31,7 @@ export default function Chat() {
   return (
     <aside className="chatBox">
       {open && (
-        <div className="panel stack">
+        <div className="panel cp-stack">
           <h3>CaterPro Assistant</h3>
           <small>Share event details only. Avoid private information.</small>
           <div

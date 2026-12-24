@@ -102,7 +102,7 @@ export default function Editor({ category, role }) {
                 </label>
                 <h3>Menu items</h3>
                 {menu.map((m, i) => (
-                  <div key={i} className="panel stack">
+                  <div key={i} className="panel cp-stack">
                     {["name", "category", "description", "image"].map((k) => (
                       <label key={k}>
                         {k === "image" ? "Image URL (optional)" : k}
@@ -143,7 +143,7 @@ export default function Editor({ category, role }) {
             </button>
           )}
           {category ? (
-            <div className="stack">
+            <div className="cp-stack">
               {categories?.map((c) => (
                 <div className="panel" key={c._id}>
                   <img src={c.image} className="thumb" />

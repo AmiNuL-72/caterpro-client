@@ -31,7 +31,7 @@ function Record({ b, role, root, detail }) {
   const path = "/bookings/" + b._id;
   const patch = (data) => api(path, "PATCH", data);
   return (
-    <article className="panel stack">
+    <article className="panel cp-stack">
       <a href={root + path}>
         <h3>{b.package.name} ↗</h3>
       </a>
@@ -181,7 +181,7 @@ export default function Bookings({ role, page, id, root }) {
     onChange: (e) => set({ ...q, [k]: e.target.value }),
   });
   return (
-    <section className="stack">
+    <section className="cp-stack">
       <h2 className="capitalize">{page}</h2>
       <div className="filters">
         <input placeholder="Customer name" {...bind("search")} />

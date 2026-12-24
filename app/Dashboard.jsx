@@ -35,7 +35,7 @@ export default function Dashboard({ user, path }) {
   if (extra || (id && page !== "bookings")) return <ErrorPage />;
   return (
     <div className="dashboard">
-      <aside className="stack panel">
+      <aside className="cp-stack panel">
         <h3>{user.name}</h3>
         <small>{role}</small>
         {pages.map((k) => (

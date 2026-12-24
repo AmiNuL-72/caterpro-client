@@ -3,7 +3,7 @@ import { Loading } from "./Forms";
 export default function Inbox() {
   const items = useData("/inquiries");
   return (
-    <section className="stack">
+    <section className="cp-stack">
       <h2>Contact & partner requests</h2>
       {items === undefined ? (
         <Loading />
@@ -13,7 +13,7 @@ export default function Inbox() {
         "No requests yet."
       ) : (
         items.map((i) => (
-          <article className="panel stack" key={i._id}>
+          <article className="panel cp-stack" key={i._id}>
             <small>
               {i.kind} · {new Date(i.created).toLocaleString()} ·{" "}
               {i.handled ? "Handled" : "New"}

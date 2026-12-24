@@ -9,7 +9,7 @@ export default function Footer() {
           <p>Find local caterers for gatherings across Bangladesh.</p>©{" "}
           {new Date().getFullYear()} CaterPro
         </div>
-        <div className="stack">
+        <div className="cp-stack">
           {Object.entries(links).map(([url, name]) => (
             <a key={url} href={url}>
               {name}

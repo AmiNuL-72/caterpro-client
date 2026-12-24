@@ -20,7 +20,7 @@ export default function Discover({ categories }) {
           ].map((s, i) => {
             const Icon = [Search, CalendarDays, ClipboardCheck, PartyPopper][i];
             return (
-              <div className="panel stack" key={s}>
+              <div className="panel cp-stack" key={s}>
                 <Icon />
                 {i + 1}. {s}
               </div>
