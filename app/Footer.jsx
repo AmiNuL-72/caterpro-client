@@ -15,10 +15,19 @@ export default function Footer() {
               {name}
             </a>
           ))}
-          <a href="mailto:hello@caterpro.test">hello@caterpro.test</a>
+          <a href="/contact">Message our Dhaka team</a>
           <div>
-            <a href="https://x.com">𝕏</a> ·{" "}
-            <a href="https://instagram.com">Instagram</a>
+            Share on{" "}
+            <a
+              href="https://x.com/intent/post?url=https%3A%2F%2Fcaterpro-client-teal.vercel.app"
+              aria-label="Share on X"
+            >
+              𝕏
+            </a>{" "}
+            ·{" "}
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcaterpro-client-teal.vercel.app">
+              Facebook
+            </a>
           </div>
         </div>
         <form

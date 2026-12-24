@@ -16,7 +16,8 @@ export default function Chat() {
     try {
       const result = await api("/chat", "POST", {
         message: history
-          .map((m) => m.question || m.answer)
+          .map((m) => m.question)
+          .filter(Boolean)
           .join("\n")
           .slice(-1000),
       });
@@ -32,8 +33,10 @@ export default function Chat() {
       {open && (
         <div className="panel stack">
           <h3>CaterPro Assistant</h3>
+          <small>Share event details only. Avoid private information.</small>
           <div
-            className="overflow-auto"
+            className="overflow-auto min-h-0"
+            aria-live="polite"
             ref={(el) => {
               if (el) el.scrollTop = el.scrollHeight;
             }}
@@ -47,6 +50,11 @@ export default function Chat() {
                 {m.matches?.map((p) => (
                   <a className="block" key={p._id} href={"/packages/" + p._id}>
                     {p.name} · {money(p.price)}/guest · Min {p.min}
+                    {p.total && (
+                      <strong className="block">
+                        {m.guests} guests · {money(p.total)} total
+                      </strong>
+                    )}
                   </a>
                 ))}
               </div>

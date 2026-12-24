@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { api, useData, action, money } from "./api";
 import { Loading, ErrorPage, Form, Field } from "./Forms";
 import { MenuList } from "./Cards";
-import toast from "react-hot-toast";
+
 const stages = [
   "Pending",
   "Confirmed",
@@ -21,7 +21,7 @@ function Record({ b, role, root, detail }) {
     "In Progress": ["Completed"],
   };
   const options =
-    role === "manager"
+    role === "manager" && !b.onHold
       ? next[b.status]
       : role === "customer" && b.status === "Pending"
         ? ["Cancelled"]
@@ -44,6 +44,22 @@ function Record({ b, role, root, detail }) {
       <div>
         {b.status} · {b.payment} {due && " · Awaiting payment"}
       </div>
+      {b.onHold && (
+        <strong role="status">Paused for review · {b.moderationReason}</strong>
+      )}
+      {role === "admin" && detail && stages.slice(0, 4).includes(b.status) && (
+        <Form
+          label={b.onHold ? "Release booking" : "Pause booking"}
+          submit={(d) =>
+            patch({ ...d, moderation: b.onHold ? "release" : "hold" })
+          }
+        >
+          <Field
+            name="reason"
+            label="Review reason (visible to customer and manager)"
+          />
+        </Form>
+      )}
       {detail && (
         <>
           <p>
@@ -56,7 +72,19 @@ function Record({ b, role, root, detail }) {
       {b.transaction && (
         <details>
           <summary>Transaction details</summary>
-          {b.method} · {b.transaction} · {b.paidAt} · {b.payment}
+          <p>
+            {b.method} · {b.transaction} · {money(b.total)} · {b.payment}
+          </p>
+          <p>
+            {b.paidAt || b.failedAt || b.startedAt}{" "}
+            {b.refundedAt && " · Refunded " + b.refundedAt}
+          </p>
+          {b.previousAttempts?.map((a) => (
+            <p key={a.transaction}>
+              {a.method} · {a.transaction} · {money(a.total)} · {a.payment} ·{" "}
+              {a.at}
+            </p>
+          ))}
         </details>
       )}
       {options?.map((status) => (
@@ -113,7 +141,15 @@ export default function Bookings({ role, page, id, root }) {
   });
   const [version, refresh] = useState(0);
   const data = useData(
-    id ? "/bookings/" + id : "/bookings?" + new URLSearchParams(q),
+    id
+      ? "/bookings/" + id
+      : "/bookings?" +
+          new URLSearchParams({
+            ...q,
+            ...(["transactions", "payments"].includes(page)
+              ? { history: "1" }
+              : {}),
+          }),
     version,
   );
   const users = useData(role === "admin" ? "/users" : "");
@@ -121,20 +157,10 @@ export default function Bookings({ role, page, id, root }) {
     const timer = setInterval(() => refresh((v) => v + 1), 15000);
     return () => clearInterval(timer);
   }, []);
-  useEffect(() => {
-    if (!data || role !== "customer") return;
-    for (const b of [data].flat()) {
-      const key = "status-" + b._id,
-        value = b.status + " · " + b.payment;
-      if (localStorage[key] && localStorage[key] !== value)
-        toast.success(b.package.name + " · " + value);
-      localStorage[key] = value;
-    }
-  }, [data]);
   if (id)
     return !data ? (
       data === null ? (
-        <ErrorPage />
+        <ErrorPage title="Booking unavailable. Check that you are signed in with the account used to book." />
       ) : (
         <Loading />
       )
@@ -149,6 +175,7 @@ export default function Bookings({ role, page, id, root }) {
         ? stages.slice(1, 5).includes(b.status)
         : true,
   );
+  const totals = items?.filter((b) => !q.payment || b.payment === q.payment);
   const bind = (k) => ({
     value: q[k] || "",
     onChange: (e) => set({ ...q, [k]: e.target.value }),
@@ -175,7 +202,7 @@ export default function Bookings({ role, page, id, root }) {
           <select {...bind("manager")}>
             <option value="">All managers</option>
             {users
-              .filter((u) => u.role === "manager")
+              .filter((u) => u.role === "manager" && !b.onHold)
               .map((u) => (
                 <option key={u._id} value={u._id}>
                   {u.name}
@@ -189,13 +216,13 @@ export default function Bookings({ role, page, id, root }) {
         <b>
           Received{" "}
           {money(
-            items
+            totals
               .filter((b) => b.payment === "Paid")
               .reduce((n, b) => n + b.total, 0),
           )}{" "}
           · Outstanding{" "}
           {money(
-            items
+            totals
               .filter((b) => ["Pending", "Failed"].includes(b.payment))
               .reduce((n, b) => n + b.total, 0),
           )}

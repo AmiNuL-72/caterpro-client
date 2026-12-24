@@ -408,3 +408,43 @@ select {
     bottom: 12px;
   }
 }
+.dashboard aside,
+.dashboard article,
+.chatBox .panel,
+.chatBox .row input {
+  min-width: 0;
+}
+.dashboard aside a {
+  white-space: nowrap;
+}
+.dashboard article details {
+  overflow-wrap: anywhere;
+}
+.chatBox > .panel {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.chatBox .overflow-auto {
+  max-height: 39vh;
+}
+.chatBox .overflow-auto a {
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #d6e3db;
+  border-radius: 10px;
+  background: #f6faf6;
+}
+.chatBox .overflow-auto p {
+  margin: 8px 0;
+}
+@media (max-width: 420px) {
+  .chatBox .panel {
+    padding: 14px;
+  }
+  .chatBox form button {
+    padding: 10px;
+  }
+  .dashboard aside {
+    padding: 14px;
+  }
+}

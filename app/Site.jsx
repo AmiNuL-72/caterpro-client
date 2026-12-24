@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Toaster } from "react-hot-toast";
 import { api } from "./api";
+import Updates from "./Updates";
 import Nav from "./Nav";
 import Footer from "./Footer";
 import Auth from "./Auth";
@@ -44,6 +45,7 @@ export default function Site() {
   return (
     <>
       <Toaster />
+      <Updates user={user} />
       <Nav {...{ path, user }} />
       <main className={dash || path === "/" ? "" : "wrap"}>{content}</main>
       {!dash && <Footer />}

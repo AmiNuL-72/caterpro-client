@@ -1,5 +1,8 @@
+import { api } from "./api";
+import { useState } from "react";
 import { Form, Field } from "./Forms";
 export default function Info({ about }) {
+  const [sent, setSent] = useState(false);
   const partner = location.search.includes("partner");
   return (
     <section className="split">
@@ -21,24 +24,26 @@ export default function Info({ about }) {
           <h2>{partner ? "Become a partner" : "Contact us"}</h2>
           <p>
             {partner
-              ? "Register first, then send your business details and account email for admin approval."
-              : "Reach our Dhaka team at hello@caterpro.test."}
+              ? "Register first, then send your business details and account email to the admin team for approval."
+              : "Send a message directly to our Dhaka admin team. Include your email for a reply."}
           </p>
-          <Form
-            label="Open email draft"
-            submit={async (d) => d}
-            done={(d) =>
-              location.assign(
-                "mailto:hello@caterpro.test?subject=" +
-                  (partner ? "Partnership" : "Inquiry") +
-                  "&body=" +
-                  encodeURIComponent(d.email + "\n" + d.message),
-              )
-            }
-          >
-            <Field name="email" type="email" />
-            <Field name="message" type="textarea" />
-          </Form>
+          {sent ? (
+            <p role="status">Your message reached the CaterPro admin inbox.</p>
+          ) : (
+            <Form
+              label="Send to admin"
+              submit={(d) =>
+                api("/inquiries", "POST", {
+                  ...d,
+                  kind: partner ? "Partner" : "Contact",
+                })
+              }
+              done={() => setSent(true)}
+            >
+              <Field name="email" type="email" />
+              <Field name="message" type="textarea" />
+            </Form>
+          )}
         </div>
       )}
     </section>

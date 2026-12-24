@@ -1,3 +1,4 @@
+import Inbox from "./Inbox";
 import Profile from "./Profile";
 import People from "./People";
 import Editor from "./Editor";
@@ -15,6 +16,7 @@ const routes = {
     "categories",
     "bookings",
     "transactions",
+    "inbox",
   ],
 };
 export default function Dashboard({ user, path }) {
@@ -47,7 +49,9 @@ export default function Dashboard({ user, path }) {
         ))}
       </aside>
       <div className="min-w-0">
-        {page === "overview" ? (
+        {page === "inbox" ? (
+          <Inbox />
+        ) : page === "overview" ? (
           <Overview root={root} />
         ) : page === "profile" ? (
           <Profile user={user} />

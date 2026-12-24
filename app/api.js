@@ -2,14 +2,15 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 export async function api(path, method = "GET", data) {
   const headers = { "Content-Type": "application/json" };
-  if (
-    /^\/(me|users|manage|stats|bookings|pay)/.test(path) ||
-    (method !== "GET" && /^\/(packages|categories)/.test(path))
-  ) {
-    const r = await fetch("/api/auth/token");
-    if (!r.ok) throw Error("Please sign in again.");
-    headers.Authorization = "Bearer " + (await r.json()).token;
-  }
+  if (path !== "/inquiries" || method !== "POST")
+    if (
+      /^\/(me|users|inquiries|manage|stats|bookings|pay)/.test(path) ||
+      (method !== "GET" && /^\/(packages|categories)/.test(path))
+    ) {
+      const r = await fetch("/api/auth/token");
+      if (!r.ok) throw Error("Please sign in again.");
+      headers.Authorization = "Bearer " + (await r.json()).token;
+    }
   const response = await fetch("/api" + path, {
     headers,
     method,

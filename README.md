@@ -8,4 +8,4 @@ Use Node 24. Run `npm ci` then `npm run dev` with the Express API running. Produ
 
 Packages include Next.js, React, Tailwind CSS, DaisyUI, Motion, React Hot Toast, Lucide React and Fontsource. Photos in public are from Unsplash. Each filename contains the original images.unsplash.com photo ID.
 
-Replace sample contact and social links before publishing. Contact opens a mail draft. Newsletter is a UI preview.
+Contact and partner forms go to the admin inbox. Footer links share the public site. Newsletter is a UI preview.
