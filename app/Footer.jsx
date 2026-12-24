@@ -1,5 +1,5 @@
 import { Brand, links } from "./Nav";
-import toast from "react-hot-toast";
+import { api, action } from "./api";
 import { Mail, MapPin } from "lucide-react";
 export default function Footer() {
   return (
@@ -33,15 +33,19 @@ export default function Footer() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              toast.success("Newsletter preview only");
-              e.currentTarget.reset();
+              const form = e.currentTarget;
+              const email = form.elements.email.value;
+              action(
+                () => api("/newsletter", "POST", { email }),
+                () => form.reset(),
+              );
             }}
           >
             <h3>From our kitchen</h3>
             <p className="m-0 text-sm">
               Seasonal menu ideas and new partner highlights.
             </p>
-            <input type="email" required placeholder="Email address" />
+            <input name="email" type="email" required placeholder="Email address" />
             <button>Subscribe</button>
           </form>
         </div>
