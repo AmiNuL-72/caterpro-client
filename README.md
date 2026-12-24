@@ -1,13 +1,54 @@
-# CaterPro client
+# CaterPro Client
 
-Next.js storefront and role dashboards for event catering in Bangladesh. Browse menus, filter packages, track events, manage a business and review payments.
+Frontend for **CaterPro — Catering Service Management Platform**, built with Next.js App Router, Tailwind CSS, DaisyUI, Motion, and Lucide React.
 
-Local URL [CaterPro](http://localhost:3000). [Live CaterPro website](https://caterpro-client-teal.vercel.app) · [Server repository](https://github.com/AmiNuL-72/caterpro-server)
+## Links
 
-Use Node 24. Run `npm ci` then `npm run dev` with the Express API running. Production uses `npm run build` followed by `npm start`. Set API_URL to the Express origin without a trailing slash before building on a Next.js host. The default is http://127.0.0.1:4000. The /api rewrite keeps sessions on the site domain.
+- **Live Website:** https://caterpro-client-teal.vercel.app
+- **Server Repository:** https://github.com/AmiNuL-72/caterpro-server
+- **Live API:** https://caterpro-server-chcs.onrender.com/api/packages
 
-Packages include Next.js, React, Tailwind CSS, DaisyUI, Motion, React Hot Toast, Lucide React and Fontsource. Photos in public are from Unsplash. Each filename contains the original images.unsplash.com photo ID.
+## Key Features
 
-Contact and partner forms go to the admin inbox. Footer links share the public site. Newsletter is a UI preview.
+- Responsive storefront with hero section, featured packages, 4-step workflow, categories, benefits, dynamic guest reviews, and partner CTA.
+- All Catering Packages (`/packages`) with backend search, category/price filters, sorting, and pagination.
+- Package Details (`/packages/[id]`) with included menu items, partner business info, live total calculation, wishlist toggle, and booking form.
+- Role-based dashboards for **Customer**, **Catering Manager**, and **Admin** with analytics charts, color-coded status/payment badges, booking timelines, PDF downloads, and monthly event calendar.
+- Floating **`[Ai]`** CaterPro Assistant chat interface with package recommendation cards.
+- Custom 404, Access Denied, loading states, and toast notifications.
 
-Customers can save a package from its details page, revisit Dashboard → Wishlist and download the fixed-price PDF from an approved booking. Managers can open Dashboard → Calendar and choose a date to see scheduled events.
+## npm Packages Used
+
+- `next` (App Router)
+- `react`, `react-dom`
+- `tailwindcss`, `@tailwindcss/postcss`, `daisyui`
+- `motion`
+- `lucide-react`
+- `react-hot-toast`
+- `@fontsource-variable/inter`, `@fontsource-variable/space-grotesk`
+
+## Local Development
+
+Use **Node.js 24**. Ensure the Express server is running before starting the client.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Production Build
+
+Set `API_URL` to the deployed Express origin (without a trailing slash). The `/api` rewrite keeps sessions on the frontend domain.
+
+```bash
+npm run build
+npm start
+```
+
+## Notes
+
+- Photos in `public/` are sourced from Unsplash.
+- Contact and partner forms submit directly to the Admin Inbox.
+- Footer newsletter subscription is a UI-only preview.
