@@ -477,3 +477,37 @@ select {
     padding: 14px;
   }
 }
+.cp-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.cp-month button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-width: 0;
+  min-height: 54px;
+  background: #f2f5ed;
+  color: var(--pine);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.cp-month button[aria-current] {
+  outline: 2px solid #bd6f05;
+}
+.cp-month button[aria-pressed="true"],
+.cp-month button:hover {
+  background: var(--pine);
+  color: white;
+}
+.cp-month span {
+  background: var(--gold);
+  color: #163a30;
+  border-radius: 12px;
+  font-size: 11px;
+  padding: 0 6px;
+}

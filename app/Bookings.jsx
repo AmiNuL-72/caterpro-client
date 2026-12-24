@@ -67,6 +67,26 @@ function Record({ b, role, root, detail }) {
           </p>
           <p>{b.history.join(" → ")}</p>
           <MenuList p={b.package} />
+          {role === "customer" &&
+            !b.onHold &&
+            stages.slice(1, 5).includes(b.status) && (
+              <button
+                onClick={() =>
+                  action(
+                    () => api(path + "/pdf"),
+                    (blob) => {
+                      const link = document.createElement("a");
+                      link.href = URL.createObjectURL(blob);
+                      link.download = "CaterPro-" + b._id + ".pdf";
+                      link.click();
+                      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+                    },
+                  )
+                }
+              >
+                Download approved booking (PDF)
+              </button>
+            )}
         </>
       )}
       {b.transaction && (
@@ -202,7 +222,7 @@ export default function Bookings({ role, page, id, root }) {
           <select {...bind("manager")}>
             <option value="">All managers</option>
             {users
-              .filter((u) => u.role === "manager" && !b.onHold)
+              .filter((u) => u.role === "manager")
               .map((u) => (
                 <option key={u._id} value={u._id}>
                   {u.name}

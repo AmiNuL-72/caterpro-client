@@ -4,7 +4,7 @@ export async function api(path, method = "GET", data) {
   const headers = { "Content-Type": "application/json" };
   if (path !== "/inquiries" || method !== "POST")
     if (
-      /^\/(me|users|inquiries|manage|stats|bookings|pay)/.test(path) ||
+      /^\/(me|wishlist|users|inquiries|manage|stats|bookings|pay)/.test(path) ||
       (method !== "GET" && /^\/(packages|categories)/.test(path))
     ) {
       const r = await fetch("/api/auth/token");
@@ -17,6 +17,7 @@ export async function api(path, method = "GET", data) {
     body: JSON.stringify(data),
     cache: "no-store",
   });
+  if (response.ok && path.endsWith("/pdf")) return response.blob();
   const json = await response.json().catch(() => null);
   if (!response.ok)
     throw Error(

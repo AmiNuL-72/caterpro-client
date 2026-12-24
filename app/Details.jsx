@@ -1,3 +1,4 @@
+import { Favorite } from "./Extras";
 import { useState } from "react";
 import { useData, api, money } from "./api";
 import { Loading, Form, Field, ErrorPage } from "./Forms";
@@ -16,6 +17,7 @@ export default function Details({ path, user }) {
           {money(p.price)} per person · Minimum {p.min}
         </p>
         <h2>{p.name}</h2>
+        {user?.role === "customer" && <Favorite id={p._id} />}
         <p>{p.description}</p>
         <MenuList p={p} />
         <h3>{p.business?.business || p.business?.name}</h3>

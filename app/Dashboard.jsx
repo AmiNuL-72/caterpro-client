@@ -1,3 +1,4 @@
+import { Wishlist, Calendar } from "./Extras";
 import Inbox from "./Inbox";
 import Profile from "./Profile";
 import People from "./People";
@@ -7,8 +8,8 @@ import Overview from "./Overview";
 import Bookings from "./Bookings";
 import { ErrorPage } from "./Forms";
 const routes = {
-  customer: ["packages", "bookings", "payments"],
-  manager: ["packages", "bookings", "events", "payments"],
+  customer: ["packages", "wishlist", "bookings", "payments"],
+  manager: ["packages", "bookings", "events", "calendar", "payments"],
   admin: [
     "managers",
     "customers",
@@ -49,7 +50,11 @@ export default function Dashboard({ user, path }) {
         ))}
       </aside>
       <div className="min-w-0">
-        {page === "inbox" ? (
+        {page === "wishlist" ? (
+          <Wishlist />
+        ) : page === "calendar" ? (
+          <Calendar />
+        ) : page === "inbox" ? (
           <Inbox />
         ) : page === "overview" ? (
           <Overview root={root} />
