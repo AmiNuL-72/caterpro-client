@@ -1,54 +1,54 @@
 # CaterPro Client
 
-Frontend for **CaterPro — Catering Service Management Platform**, built with Next.js App Router, Tailwind CSS, DaisyUI, Motion, and Lucide React.
+CaterPro helps people in Bangladesh compare catering menus, plan an event and book a caterer at a fixed price per guest. Catering managers handle events, and admins oversee the marketplace.
 
-## Links
+[Live website](https://caterpro-client-teal.vercel.app) · [Browse packages](https://caterpro-client-teal.vercel.app/packages) · [Server repository](https://github.com/AmiNuL-72/caterpro-server)
 
-- **Live Website:** https://caterpro-client-teal.vercel.app
-- **Server Repository:** https://github.com/AmiNuL-72/caterpro-server
-- **Live API:** https://caterpro-server-chcs.onrender.com/api/packages
+## What you can do
 
-## Key Features
+| Account | Dashboard | Main tasks |
+| --- | --- | --- |
+| Customer | `/dashboard/customer` | Save packages, request bookings, track progress, download approved booking PDFs, pay and review |
+| Catering Manager | `/dashboard/manager` | Manage menus and packages, accept or reject requests, schedule events and track revenue |
+| Admin | `/dashboard/admin` | Manage accounts and categories, moderate bookings, resolve issues and review transactions and inquiries |
 
-- Responsive storefront with hero section, featured packages, 4-step workflow, categories, benefits, dynamic guest reviews, and partner CTA.
-- All Catering Packages (`/packages`) with backend search, category/price filters, sorting, and pagination.
-- Package Details (`/packages/[id]`) with included menu items, partner business info, live total calculation, wishlist toggle, and booking form.
-- Role-based dashboards for **Customer**, **Catering Manager**, and **Admin** with analytics charts, color-coded status/payment badges, booking timelines, PDF downloads, and monthly event calendar.
-- Floating **`[Ai]`** CaterPro Assistant chat interface with package recommendation cards.
-- Custom 404, Access Denied, loading states, and toast notifications.
+New accounts start as customers. Sign in with email and password or Google. Choose **Dashboard** to open the area assigned to your account.
 
-## npm Packages Used
+## Try a booking
 
-- `next` (App Router)
-- `react`, `react-dom`
-- `tailwindcss`, `@tailwindcss/postcss`, `daisyui`
-- `motion`
-- `lucide-react`
-- `react-hot-toast`
-- `@fontsource-variable/inter`, `@fontsource-variable/space-grotesk`
+1. Open **Catering Services** and filter by name, category or price. You can also ask the assistant “Which packages fit 80 guests and a total budget of BDT 40,000?”
+2. Select a package, check the menu and enter the event details. The total equals the price per guest multiplied by the guest count.
+3. Submit the request. You can cancel while it is pending. Once the manager confirms, open the booking to download the PDF.
+4. Follow the event through preparation and service. After completion, pay the full amount through Stripe Checkout. The live demo uses Stripe Sandbox.
+5. Return to the booking details to check the payment status and leave a review.
 
-## Local Development
+Contact and partner applications go to the admin inbox. The newsletter form saves each email address once. Campaign delivery is outside this app.
 
-Use **Node.js 24**. Ensure the Express server is running before starting the client.
+## Run locally
+
+Use Node.js 24 and npm. Start the [Express server](https://github.com/AmiNuL-72/caterpro-server#run-locally) first. Then run the following commands from the client repository.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [localhost:3000](http://localhost:3000). The default API target is `http://127.0.0.1:4000`. For local role testing, use the accounts generated in the server's private `.env.demo` file. Use separate browser profiles or sign out before switching accounts.
 
-## Production Build
+## Build and deploy
 
-Set `API_URL` to the deployed Express origin (without a trailing slash). The `/api` rewrite keeps sessions on the frontend domain.
+For a deployed backend, set `API_URL` to the Express origin before building. Omit the trailing slash and the `/api` path. Next.js forwards requests from `/api/*` to that server. Set the server's `ORIGIN` to the public client origin.
 
 ```bash
 npm run build
 npm start
 ```
 
-## Notes
+Keep database credentials, OAuth secrets and payment keys on the server.
 
-- Photos in `public/` are sourced from Unsplash.
-- Contact and partner forms submit directly to the Admin Inbox.
-- Footer newsletter subscription is a UI-only preview.
+## Packages and assets
+
+- Next.js App Router, React and React DOM handle routing and rendering.
+- Tailwind CSS, PostCSS and DaisyUI provide styles. Motion and Lucide React supply transitions and icons.
+- React Hot Toast displays operation results and booking updates.
+- Fontsource provides Inter and Space Grotesk. Photos in `public/` come from Unsplash.
