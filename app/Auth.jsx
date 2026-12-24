@@ -7,8 +7,11 @@ export default function Auth({ signup }) {
     ? destination
     : "/dashboard";
   return (
-    <section className="panel narrow">
-      <h2>{signup ? "Create account" : "Welcome back"}</h2>
+    <section className="panel narrow cp-stack">
+      <div>
+        <small>{signup ? "Join CaterPro" : "Account access"}</small>
+        <h2 className="m-0">{signup ? "Create account" : "Welcome back"}</h2>
+      </div>
       <Form
         label={signup ? "Register" : "Login"}
         submit={(data) =>
@@ -36,7 +39,7 @@ export default function Auth({ signup }) {
       </Form>
       {config?.google && (
         <button
-          className="secondary"
+          className="secondary w-full"
           onClick={() =>
             action(
               () =>
@@ -51,7 +54,7 @@ export default function Auth({ signup }) {
           Continue with Google
         </button>
       )}
-      <p>
+      <p className="text-center text-sm m-0 pt-2 border-t border-stone-200">
         <a href={signup ? "/login" : "/register"}>
           {signup ? "Already registered? Login" : "New here? Register"}
         </a>

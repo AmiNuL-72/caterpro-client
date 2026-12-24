@@ -12,9 +12,11 @@ export default function Home() {
       <Hero />
       <div className="wrap">
         <section>
-          <small>Our selection</small>
-          <div className="row flex-wrap mb-7">
-            <h2>Featured packages</h2>
+          <div className="section-head">
+            <div>
+              <small>Our selection</small>
+              <h2>Featured packages</h2>
+            </div>
             <a className="row" href="/packages">
               View all packages <ArrowRight size={18} />
             </a>
@@ -28,7 +30,9 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <p>No packages available yet.</p>
+            <div className="empty-state">
+              <p>No packages available yet.</p>
+            </div>
           )}
         </section>
         <Discover categories={categories} />
