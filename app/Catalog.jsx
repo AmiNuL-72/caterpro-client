@@ -21,9 +21,13 @@ export default function Catalog({ manage, render }) {
   return (
     <section>
       <h2>Catering packages</h2>
-      <div className="filters">
-        <input placeholder="Search by name" {...bind("search")} />
-        <select {...bind("category")}>
+      <div className="filters package-filters">
+        <input
+          placeholder="Search by name"
+          aria-label="Search by name"
+          {...bind("search")}
+        />
+        <select aria-label="Package category" {...bind("category")}>
           <option value="">All categories</option>
           {categories?.map((c) => (
             <option key={c._id} value={c._id}>
@@ -31,9 +35,21 @@ export default function Catalog({ manage, render }) {
             </option>
           ))}
         </select>
-        <input type="number" min="0" placeholder="Min ৳" {...bind("min")} />
-        <input type="number" min="0" placeholder="Max ৳" {...bind("max")} />
-        <select {...bind("sort")}>
+        <input
+          type="number"
+          min="0"
+          placeholder="Min ৳"
+          aria-label="Minimum price"
+          {...bind("min")}
+        />
+        <input
+          type="number"
+          min="0"
+          placeholder="Max ৳"
+          aria-label="Maximum price"
+          {...bind("max")}
+        />
+        <select aria-label="Sort packages" {...bind("sort")}>
           <option value="">Newest</option>
           <option value="asc">Low to high</option>
           <option value="desc">High to low</option>

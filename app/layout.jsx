@@ -1,6 +1,5 @@
-import "@fontsource/dm-sans/latin-400.css";
-import "@fontsource/dm-sans/latin-700.css";
-import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
 import "./style.css";
 export const metadata = {
   title: "CaterPro • Event catering",

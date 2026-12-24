@@ -14,7 +14,7 @@ export default function Overview({ root }) {
   return (
     <section>
       <h2>Overview</h2>
-      <div className="grid3">
+      <div className="metrics">
         {Object.entries(summary).map(([k, v]) => (
           <div key={k} className="panel capitalize">
             {k === "Revenue" && root.endsWith("customer")

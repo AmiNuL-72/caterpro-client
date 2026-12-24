@@ -1,4 +1,4 @@
-import { ConciergeBell, Menu, ArrowUpRight, User } from "lucide-react";
+import { ConciergeBell, Menu, X, ArrowUpRight, User } from "lucide-react";
 import { useState } from "react";
 import { api, action } from "./api";
 export function Brand() {
@@ -18,12 +18,25 @@ export const links = {
 export default function Nav({ user, path }) {
   const [open, set] = useState(false);
   return (
-    <header>
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") set(false);
+      }}
+    >
       <div className="wrap row">
         <Brand />
         <nav className={open ? "open" : ""}>
           {Object.entries(links).map(([href, name]) => (
-            <a key={href} className={path === href ? "active" : ""} href={href}>
+            <a
+              key={href}
+              className={
+                path === href ||
+                (href === "/packages" && path.startsWith("/packages/"))
+                  ? "active"
+                  : ""
+              }
+              href={href}
+            >
               {name}
             </a>
           ))}
@@ -33,9 +46,9 @@ export default function Nav({ user, path }) {
             <>
               <a href={"/dashboard/" + user.role}>Dashboard</a>
               <details>
-                <summary>
+                <summary aria-label="Account menu">
                   {user.image ? (
-                    <img className="avatar" src={user.image} />
+                    <img alt="" className="avatar" src={user.image} />
                   ) : (
                     <User />
                   )}
@@ -67,10 +80,11 @@ export default function Nav({ user, path }) {
           )}
           <button
             className="mobile"
-            aria-label="Menu"
+            aria-label={open ? "Close menu" : "Menu"}
+            aria-expanded={open}
             onClick={() => set(!open)}
           >
-            <Menu />
+            {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>

@@ -34,7 +34,7 @@ export default function Updates({ user }) {
           localStorage.setItem(key, state);
         }
       } catch {
-        /* Keep navigation usable while the API wakes up. */
+        return;
       }
     }
     check();
