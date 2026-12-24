@@ -2,7 +2,7 @@
 
 CaterPro helps people in Bangladesh compare catering menus, plan an event and book a caterer at a fixed price per guest. Catering managers handle events, and admins oversee the marketplace.
 
-[Live website](https://caterpro-client-teal.vercel.app) · [Browse packages](https://caterpro-client-teal.vercel.app/packages) · [Server repository](https://github.com/AmiNuL-72/caterpro-server)
+[Live website](https://caterpro-client-as10.vercel.app) · [Browse packages](https://caterpro-client-as10.vercel.app/packages) · [Server repository](https://github.com/AmiNuL-72/caterpro-server)
 
 ## What you can do
 

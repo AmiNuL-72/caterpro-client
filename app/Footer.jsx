@@ -53,12 +53,12 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} CaterPro. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <a
-              href="https://x.com/intent/post?url=https%3A%2F%2Fcaterpro-client-teal.vercel.app"
+              href="https://x.com/intent/post?url=https%3A%2F%2Fcaterpro-client-as10.vercel.app"
               aria-label="Share on X"
             >
               𝕏
             </a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcaterpro-client-teal.vercel.app">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcaterpro-client-as10.vercel.app">
               Facebook
             </a>
           </div>
